@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaar Rentals - Car, Bike &amp; Scooter Rentals in Punjab</title>
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- External CSS File -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. TOP BAR ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar-flex">
+      <a href="mailto:info@kaarrentals.com">
+        <i class="fa-regular fa-envelope"></i> info@kaarrentals.com
+      </a>
+      <a href="tel:+919876543210">
+        <i class="fa-solid fa-phone"></i> +91 98765 43210
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== 2. NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-flex">
+      <!-- Brand Logo -->
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-car-side"></i> Kaar<span>.</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#home" onclick="closeMenu()">Home</a></li>
+          <li><a href="#vehicles" onclick="closeMenu()">Vehicles</a></li>
+          <li><a href="#how-it-works" onclick="closeMenu()">How It Works</a></li>
+          <li><a href="#about" onclick="closeMenu()">About</a></li>
+          <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+          <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+
+        <!-- Login & Bookings Buttons -->
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-outline" onclick="openLogin()">Login</button>
+          <button type="button" class="btn btn-red" onclick="openBookings()">My Bookings</button>
+        </div>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 3. HERO SECTION ==================== -->
+  <section class="hero" id="home">
+    <div class="container hero-center">
+      <span class="badge-tag">Rentals Across Punjab</span>
+      <h1>Rent The Right Ride For Your Trip Home</h1>
+      <p>
+        Cars, bikes and scooters ready at the airport, railway station or
+        your doorstep. Clear prices, no hidden charges.
+      </p>
+      <div class="hero-buttons">
+        <a href="#vehicles" class="btn btn-red">Book Now</a>
+        <a href="#vehicles" class="btn btn-outline">View Fleet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SEARCH BAR ==================== -->
+  <section class="search-section">
+    <div class="container">
+      <form class="search-box" onsubmit="handleSearch(event)">
+        <div class="input-group">
+          <label for="searchLocation"><i class="fa-solid fa-location-dot"></i> Pick-up Location</label>
+          <input type="text" id="searchLocation" placeholder="Enter city or airport" required />
+        </div>
+
+        <div class="input-group">
+          <label for="searchPickup"><i class="fa-regular fa-calendar"></i> Pick-up Date</label>
+          <input type="date" id="searchPickup" required />
+        </div>
+
+        <div class="input-group">
+          <label for="searchReturn"><i class="fa-regular fa-calendar"></i> Return Date</label>
+          <input type="date" id="searchReturn" required />
+        </div>
+
+        <div class="input-group">
+          <label for="searchType"><i class="fa-solid fa-car"></i> Vehicle Type</label>
+          <select id="searchType" required>
+            <option value="">Select type</option>
+            <option value="cars">Cars</option>
+            <option value="suvs">SUVs</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-red search-btn">Search Vehicles</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PICK-UP POINTS STRIP ==================== -->
+  <section class="pickup-strip">
+    <div class="container strip-flex">
+      <span><i class="fa-solid fa-plane-departure"></i> Amritsar Airport</span>
+      <span><i class="fa-solid fa-plane-departure"></i> Chandigarh Airport</span>
+      <span><i class="fa-solid fa-train"></i> Ludhiana Railway Stn</span>
+      <span><i class="fa-solid fa-location-dot"></i> Jalandhar</span>
+      <span><i class="fa-solid fa-location-dot"></i> Patiala</span>
+      <span><i class="fa-solid fa-location-dot"></i> Mohali</span>
+    </div>
+  </section>
+
+  <!-- ==================== 6. HOW RENTING WORKS ==================== -->
+  <section class="steps-section" id="how-it-works">
+    <div class="container">
+      <div class="section-heading">
+        <span>How It Works</span>
+        <h2>How Renting Works</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="step-card">
+          <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+          <h3>Choose Location</h3>
+          <p>Pick the city and pick-up point that suits you.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="icon-circle"><i class="fa-regular fa-calendar-check"></i></div>
+          <h3>Select Dates</h3>
+          <p>Check live availability for your travel dates.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="icon-circle"><i class="fa-solid fa-car-side"></i></div>
+          <h3>Book Your Vehicle</h3>
+          <p>Confirm and pay online in a few clicks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ABOUT US ==================== -->
+  <section class="about-section" id="about">
+    <div class="container about-center">
+      <span class="small-label">About Us</span>
+      <h2>Travel Your Way With Our Rental Fleet</h2>
+      <p>
+        Kaar Rentals was started with one goal — to make renting a vehicle in
+        Punjab simple and honest. Every car, bike and scooter in our fleet is
+        serviced before each trip and covered by comprehensive insurance, so
+        you can focus on the road ahead.
+      </p>
+      <p>
+        Whether you land at Amritsar airport or arrive at Chandigarh station,
+        we deliver your ride on time. Our 24/7 support team speaks Punjabi,
+        Hindi and English, because we know how important clear communication
+        is when you are visiting home.
+      </p>
+
+      <div class="about-bottom">
+        <div class="exp-badge">
+          <strong>10+</strong>
+          <span>Years of<br />Experience</span>
+        </div>
+        <div class="founder-name">
+          <strong>Harpreet Kaar</strong>
+          <span>Founder</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. STATS BAR ==================== -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <!-- Note: Update customer/booking counts with live database numbers later -->
+      <div class="stat-box">
+        <h3>500+</h3>
+        <p>Happy Customers</p>
+      </div>
+      <div class="stat-box">
+        <h3>6</h3>
+        <p>Vehicles in Fleet</p>
+      </div>
+      <div class="stat-box">
+        <h3>6</h3>
+        <p>Pick-up Points</p>
+      </div>
+      <div class="stat-box">
+        <h3>1,200+</h3>
+        <p>Total Bookings</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. TOP DEALS (VEHICLES) ==================== -->
+  <section class="deals-section" id="vehicles">
+    <div class="container">
+      <div class="section-heading">
+        <span>Vehicles</span>
+        <h2>Explore Our Top Deals</h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="tab-btn active" onclick="filterVehicles('all', this)">All</button>
+        <button type="button" class="tab-btn" onclick="filterVehicles('cars', this)">Cars</button>
+        <button type="button" class="tab-btn" onclick="filterVehicles('suvs', this)">SUVs</button>
+      </div>
+
+      <!-- Vehicle Cards Container (Filled by JavaScript) -->
+      <div class="grid-3" id="vehicleGrid"></div>
+      <p id="emptyMessage" class="empty-msg" style="display: none;">
+        No vehicles available in this category yet.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 10. WHY CHOOSE US ==================== -->
+  <section class="why-section" id="why-choose">
+    <div class="container">
+      <div class="section-heading">
+        <span>Experience</span>
+        <h2>Why Choose Kaar Rentals</h2>
+      </div>
+
+      <div class="why-flex">
+        <!-- Left 3 Points -->
+        <div class="why-column">
+          <div class="why-item">
+            <div class="small-icon"><i class="fa-solid fa-tag"></i></div>
+            <div>
+              <h3>Transparent Pricing</h3>
+              <p>No hidden fees or surprise charges at pick-up.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="small-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+            <div>
+              <h3>Free Cancellation</h3>
+              <p>Cancel up to 24 hours before pick-up at no cost.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="small-icon"><i class="fa-solid fa-credit-card"></i></div>
+            <div>
+              <h3>Flexible Payment Options</h3>
+              <p>Pay with UPI, cards or international wallets.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3 Points -->
+        <div class="why-column">
+          <div class="why-item">
+            <div class="small-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div>
+              <h3>24/7 Roadside Help</h3>
+              <p>Breakdown support any time, anywhere in Punjab.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="small-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h3>Verified &amp; Serviced Vehicles</h3>
+              <p>Every vehicle inspected and cleaned before handover.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="small-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+            <div>
+              <h3>Easy Pick-up &amp; Drop</h3>
+              <p>Doorstep delivery at airports, stations and hotels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Badges -->
+      <div class="category-badges">
+        <span><i class="fa-solid fa-car"></i> Cars</span>
+        <span><i class="fa-solid fa-car-rear"></i> SUVs</span>
+        <span><i class="fa-solid fa-motorcycle"></i> Bikes</span>
+        <span><i class="fa-solid fa-motorcycle"></i> Scooters</span>
+        <span><i class="fa-solid fa-shield"></i> Insurance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placeholder reviews, replace with real ones before launch -->
+  <!-- ==================== 11. TESTIMONIALS ==================== -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-heading">
+        <span>Testimonials</span>
+        <h2>What Our Customers Say</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>
+            "Flew in from Toronto and the Activa was waiting at Amritsar airport.
+            Super smooth process, no paperwork drama, and the scooter was spotless.
+            Will use Kaar every time I visit home."
+          </p>
+          <div class="reviewer">
+            <div class="avatar">MG</div>
+            <div>
+              <strong>Manpreet Gill</strong>
+              <span>Visiting from Canada</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>
+            "Rented a Swift for ten days to drive around Patiala and Ludhiana.
+            The car was well-maintained, AC worked perfectly, and the 24/7 helpline
+            gave me peace of mind on the highway."
+          </p>
+          <div class="reviewer">
+            <div class="avatar">SK</div>
+            <div>
+              <strong>Simran Kaur</strong>
+              <span>Visiting from UK</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p>
+            "Booked a Royal Enfield online from Sydney and picked it up at
+            Chandigarh station. Rode through the hills for a week — the bike ran
+            like a dream. Honest pricing, no surprises."
+          </p>
+          <div class="reviewer">
+            <div class="avatar">AS</div>
+            <div>
+              <strong>Arjun Singh</strong>
+              <span>Visiting from Australia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 12. NEWSLETTER ==================== -->
+  <section class="newsletter-section">
+    <div class="container newsletter-center">
+      <h2>Subscribe For Travel Offers And Updates</h2>
+      <p>Get the latest deals, road-trip guides and seasonal discounts straight to your inbox.</p>
+
+      <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+        <button type="submit" class="btn btn-dark">Subscribe</button>
+      </form>
+
+      <p id="newsletterMsg" class="success-text" style="display: none;">
+        <i class="fa-solid fa-circle-check"></i> Thank you for subscribing!
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 13. FOOTER ==================== -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo footer-logo">
+          <i class="fa-solid fa-car-side"></i> Kaar<span>.</span>
+        </a>
+        <p>
+          Kaar Rentals is Punjab's trusted vehicle rental service for NRIs and
+          tourists. We offer well-maintained cars, bikes and scooters with
+          doorstep delivery, transparent pricing and round-the-clock support.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#vehicles">Vehicles</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Other Links</h3>
+        <ul>
+          <li><a href="#contact" onclick="showMessage('Privacy Policy coming soon!')">Privacy Policy</a></li>
+          <li><a href="#contact" onclick="showMessage('Terms & Conditions coming soon!')">Terms &amp; Conditions</a></li>
+          <li><a href="#contact" onclick="showMessage('FAQs coming soon!')">FAQs</a></li>
+          <li><a href="#contact" onclick="showMessage('Careers page coming soon!')">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact Info</h3>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> GT Road, Amritsar, Punjab</li>
+          <li><a href="mailto:info@kaarrentals.com"><i class="fa-regular fa-envelope"></i> info@kaarrentals.com</a></li>
+          <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+          <li><i class="fa-regular fa-clock"></i> Mon – Sun, 8 AM – 9 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-contact">
+      <div class="container contact-flex">
+        <span><i class="fa-solid fa-location-dot"></i> GT Road, Amritsar, Punjab 143001, India</span>
+        <a href="mailto:info@kaarrentals.com"><i class="fa-regular fa-envelope"></i> info@kaarrentals.com</a>
+        <a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a>
+        <span><i class="fa-regular fa-clock"></i> Mon – Sun, 8 AM – 9 PM</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Kaar Rentals. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== 15. BOOKING MODAL ==================== -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
+      <h2>Book <span id="modalVehicleName"></span></h2>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label for="bookPickup">Pick-up Date</label>
+          <input type="date" id="bookPickup" onchange="calculateTotal()" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bookReturn">Return Date</label>
+          <input type="date" id="bookReturn" onchange="calculateTotal()" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bookName">Full Name</label>
+          <input type="text" id="bookName" placeholder="e.g. Manpreet Singh" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bookPhone">Phone Number</label>
+          <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required />
+        </div>
+
+        <div class="total-box">
+          Estimated Total: <strong id="modalTotal">₹0</strong>
+        </div>
+
+        <button type="submit" class="btn btn-red btn-full">Confirm Booking</button>
+      </form>
+
+      <div id="bookingSuccess" class="success-box" style="display: none;">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Booking Confirmed!</h3>
+        <p>We will contact you shortly to finalise pick-up details.</p>
+        <button type="button" class="btn btn-outline" onclick="closeModal('bookingModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 16. LOGIN MODAL ==================== -->
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <button type="button" class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      <h2>Login to Kaar Rentals</h2>
+
+      <form id="loginForm" onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+        </div>
+
+        <button type="submit" class="btn btn-red btn-full">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 17. SIMPLE JAVASCRIPT ==================== -->
+  <script>
+    // 1. List of vehicles stored in an array of objects
+    var vehicles = [
+      { name: "Maruti Swift",       category: "cars", price: 1800, seats: 5, fuel: "Petrol", transmission: "Manual",    image: "images/OIP.webp" },
+      { name: "Maruti Alto",        category: "cars", price: 1200, seats: 4, fuel: "Petrol", transmission: "Manual",    image: "images/2.webp" },
+      { name: "Hyundai i20",        category: "cars", price: 2000, seats: 5, fuel: "Petrol", transmission: "Manual",    image: "images/i 20.webp" },
+      { name: "Honda City",         category: "cars", price: 2500, seats: 5, fuel: "Petrol", transmission: "Automatic", image: "images/OIF.webp" },
+      { name: "Tata Nexon",         category: "cars", price: 2200, seats: 5, fuel: "Petrol", transmission: "Manual",    image: "images/tata nexon.webp" },
+      { name: "Mahindra Scorpio-N", category: "suvs", price: 3800, seats: 7, fuel: "Diesel", transmission: "Manual",    image: "images/pexels-shantumsingh-29057945.jpg" }
+    ];
+
+    var selectedVehiclePrice = 0;
+
+    // 2. Display vehicles on the page
+    function showVehicles(category) {
+      var grid = document.getElementById("vehicleGrid");
+      var emptyMsg = document.getElementById("emptyMessage");
+      grid.innerHTML = "";
+      var count = 0;
+
+      for (var i = 0; i < vehicles.length; i++) {
+        var v = vehicles[i];
+
+        if (category === "all" || v.category === category) {
+          count++;
+          var card =
+            '<div class="vehicle-card">' +
+              '<div class="vehicle-img">' +
+                '<img src="' + v.image + '" alt="' + v.name + '" />' +
+              '</div>' +
+              '<div class="vehicle-info">' +
+                '<h3>' + v.name + '</h3>' +
+                '<div class="vehicle-meta">' +
+                  '<span><i class="fa-solid fa-user-group"></i> ' + v.seats + ' Seats</span>' +
+                  '<span><i class="fa-solid fa-gas-pump"></i> ' + v.fuel + '</span>' +
+                  '<span><i class="fa-solid fa-gears"></i> ' + v.transmission + '</span>' +
+                '</div>' +
+                '<button type="button" class="btn btn-red btn-full" onclick="openBooking(\'' + v.name + '\', ' + v.price + ')">Book Now - ₹' + v.price + '/day</button>' +
+              '</div>' +
+            '</div>';
+
+          grid.innerHTML += card;
+        }
+      }
+
+      if (count === 0) {
+        emptyMsg.style.display = "block";
+      } else {
+        emptyMsg.style.display = "none";
+      }
+    }
+
+    // 3. Filter vehicles when a tab is clicked
+    function filterVehicles(category, clickedButton) {
+      var buttons = document.getElementsByClassName("tab-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+      if (clickedButton) {
+        clickedButton.classList.add("active");
+      }
+      showVehicles(category);
+    }
+
+    // 4. Mobile hamburger menu functions
+    function toggleMenu() {
+      var menu = document.getElementById("navMenu");
+      menu.classList.toggle("open");
+    }
+
+    function closeMenu() {
+      var menu = document.getElementById("navMenu");
+      menu.classList.remove("open");
+    }
+
+    // 5. Search bar submit handler
+    function handleSearch(event) {
+      event.preventDefault();
+      var type = document.getElementById("searchType").value;
+
+      // Highlight the matching tab and filter vehicles
+      var buttons = document.getElementsByClassName("tab-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+        if (buttons[i].innerText.toLowerCase() === type) {
+          buttons[i].classList.add("active");
+        }
+      }
+
+      showVehicles(type);
+      document.getElementById("vehicles").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // 6. Booking Modal functions
+    function openBooking(vehicleName, price) {
+      selectedVehiclePrice = price;
+      document.getElementById("modalVehicleName").innerText = vehicleName;
+      document.getElementById("bookingForm").reset();
+      document.getElementById("bookingForm").style.display = "block";
+      document.getElementById("bookingSuccess").style.display = "none";
+      document.getElementById("modalTotal").innerText = "₹0";
+
+      // Set minimum pick-up date to today
+      var today = new Date().toISOString().split("T")[0];
+      document.getElementById("bookPickup").min = today;
+      document.getElementById("bookReturn").min = today;
+
+      document.getElementById("bookingModal").style.display = "flex";
+    }
+
+    function calculateTotal() {
+      var pickup = document.getElementById("bookPickup").value;
+      var ret = document.getElementById("bookReturn").value;
+
+      if (pickup) {
+        document.getElementById("bookReturn").min = pickup;
+      }
+
+      if (pickup && ret) {
+        var d1 = new Date(pickup);
+        var d2 = new Date(ret);
+        var diffTime = d2 - d1;
+        var days = Math.round(diffTime / (1000 * 60 * 60 * 24));
+        if (days < 1) {
+          days = 1;
+        }
+        var total = days * selectedVehiclePrice;
+        document.getElementById("modalTotal").innerText = "₹" + total + " (" + days + " days)";
+      }
+    }
+
+    function submitBooking(event) {
+      event.preventDefault();
+      document.getElementById("bookingForm").style.display = "none";
+      document.getElementById("bookingSuccess").style.display = "block";
+    }
+
+    // 7. Login & My Bookings functions
+    function openLogin() {
+      document.getElementById("loginModal").style.display = "flex";
+    }
+
+    function openBookings() {
+      alert("Please login first to see your bookings.");
+      openLogin();
+    }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      alert("Login successful! Welcome to Kaar Rentals.");
+      closeModal("loginModal");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+    }
+
+    // 8. Newsletter form handler
+    function handleNewsletter(event) {
+      event.preventDefault();
+      document.getElementById("newsletterForm").style.display = "none";
+      document.getElementById("newsletterMsg").style.display = "block";
+    }
+
+    // 9. Helper message for placeholder links
+    function showMessage(msg) {
+      alert(msg);
+    }
+
+    // 10. Initialize page on load
+    window.onload = function () {
+      showVehicles("all");
+      var today = new Date().toISOString().split("T")[0];
+      document.getElementById("searchPickup").min = today;
+      document.getElementById("searchReturn").min = today;
+    };
+  </script>
+
+</body>
+</html>
